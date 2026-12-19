@@ -1,4 +1,4 @@
-# How TornadoVM's compiler is verified, and how far it keeps Java's semantics
+# TornadoVM's compiler (TC) verification and compliance with Java's semantics
 
 An audit of how TornadoVM's compiler (TC) is checked, how far it keeps Java's semantics on GPUs, what is
 missing, and how that compares with OpenJDK Babylon. The bugs it found are fixed in public pull requests with
