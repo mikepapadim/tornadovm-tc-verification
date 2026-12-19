@@ -1,13 +1,10 @@
 gap,severity,effort,bug_class
 No translation validation of structurize/emit,high,high,codegen miscompile
-Lowering steps (abi/parallel/reduce/local) unchecked semantically,high,medium,lowering miscompile
+Lowering steps unchecked semantically,high,medium,lowering miscompile
+Interpreter single-thread (no barriers/atomics),high,medium,races / sync bugs
 Math passes outside PassManager.standard unchecked,medium,low,FP rewrite unsound
-Interpreter single-thread (no barriers/atomics/shared),high,medium,races / sync bugs
-No bounds / index-range analysis,medium,medium,out-of-bounds
-No race / alias checking (noalias trusted),medium,high,data races
-Device math ULP unchecked (fuzz tol 1e-3),medium,low,precision drift
-selftest / fuzz / sanitizers not in CI,high,low,regressions slip
-Device compiler RUN lines skipped in no-GPU CI,medium,low,codegen that does not compile
-Vendor workarounds #1337/#1338 reopened but not merged,high,low,driver miscompile of NaN/abs
-Verification on JIT path only structural (verify=end),low,low,late detection
+Bounds: opt-in runtime checks only (#1466),medium,medium,out-of-bounds
+Races checked only on Oclgrind (OpenCL) (#1470),medium,medium,data races
+Device math ULP unchecked,medium,low,precision drift
+Unit tests not yet on Oclgrind (50 min / 57 GB),low,medium,regressions slip
 Callee signatures not verified,low,low,ABI mismatch

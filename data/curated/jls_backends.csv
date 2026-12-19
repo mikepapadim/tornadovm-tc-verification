@@ -17,4 +17,5 @@ Math.* with tornado.tc.java.math,API,ok-m,ok-m,refused:fp64,ok-c,refused,FdLibm 
 subnormals,IEEE,ok-c,strict-c,strict-c,ok-c,design,OpenCL fast math flushes; Apple GPUs flush float in hardware
 compareAndSet strong,j.u.c.atomic,ok-m,ok-m,ok-m,ok-m,fixed:#1461,TestAtomics; Metal weak CAS retried in #1461
 double precision,4.2.3,ok-m,ok-m,refused:fp64,ok-m,refused:fp64,TC-E4012 on devices without fp64
-"bounds, null, exceptions",15.10.4 / 14.18,design,design,design,design,design,undefined (bounds) or refused with host fallback
+array bounds (opt-in),15.10.4,fixed:#1466,fixed:#1466,fixed:#1466,fixed:#1466,fixed:#1466,TestBoundsChecks 6/6 CUDA/OpenCL/UHD
+"null, exceptions",14.18,design,design,design,design,design,undefined (bounds) or refused with host fallback

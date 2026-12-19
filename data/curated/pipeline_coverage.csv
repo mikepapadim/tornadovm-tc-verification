@@ -6,5 +6,5 @@ parallel / local-arrays / abi lowering,jit-end,jit,none,none,ci-gpu,sentryward
 divergence check,none,jit,none,none,ci-gpu,none
 math passes (narrowing / peepholes / fma-remat / native-half),jit-end,none,none,none,ci-gpu,none
 structurize (TC-S),jit,jit,none,none,ci-gpu,none
-emit C dialects,none,jit,none,none,ci-gpu,vercors/sentryward on PTX
-device compiler (NVRTC / OpenCL / MSL / hipRTC),none,none,none,none,ci-gpu,none
+emit C dialects,none,jit,none,none,ci-gpu,oclgrind-ci
+device compiler (NVRTC / OpenCL / MSL / hipRTC),none,none,none,none,ci-gpu,oclgrind-ci

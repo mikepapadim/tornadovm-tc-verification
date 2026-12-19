@@ -84,7 +84,7 @@ def coverage(theme):
     def level(v):
         if v.startswith("jit"):
             return "strong"
-        if v in ("test", "ci-gpu", "test-each"):
+        if v in ("test", "ci-gpu", "test-each", "oclgrind-ci"):
             return "medium"
         if v == "none":
             return "none"
@@ -93,7 +93,7 @@ def coverage(theme):
     cells = [[level(r[c]) for c in cols] for r in data]
     text = [[("" if r[c] == "none" else r[c].replace("jit-end/test-each", "jit-end").replace("vercors/sentryward on PTX", "PTX tools")) for c in cols] for r in data]
     matrix("01-pipeline-coverage", "Where each kind of check runs, per pipeline stage", [r["stage"] for r in data], labels, cells,
-           ["strong", "medium", "weak", "none"], ["every JIT compile", "tests / GPU CI", "manual / external", "nothing"], theme, width=11, cell_text=text)
+           ["strong", "medium", "weak", "none"], ["every JIT compile", "tests / CI (GPU or Oclgrind)", "manual / external", "nothing"], theme, width=11, cell_text=text)
 
 
 def pass_reach(theme):
@@ -223,7 +223,7 @@ def bugs(theme):
         if r["status"].startswith("open"):
             cells[i] = ["bad" if r["found_by"] == f else "none" for f in finders]
     matrix("05-bugs-by-finder", "Which check found each bug (text = status)", [f"{r['id']}: {r['class']}" for r in data], finders, cells,
-           ["good", "bad", "none"], ["found, fixed or PR open", "found, still open on develop", ""], theme, width=12, cell_text=status)
+           ["good", "bad", "none"], ["fixed or PR open", "open", ""], theme, width=12, cell_text=status)
 
 
 def babylon(theme):
