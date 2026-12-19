@@ -1,0 +1,10 @@
+stage,structural,legality,semantic_interp,jvm_differential,device_tests,formal
+frontend (bytecode to TC-SSA),jit,jit,test,test,ci-gpu,none
+inline + standard passes,jit-end/test-each,none,test,test,ci-gpu,smt-pilot
+specialise / tiles / atomics / reduce,jit-end,jit,none,none,ci-gpu,sentryward
+parallel / local-arrays / abi lowering,jit-end,jit,none,none,ci-gpu,sentryward
+divergence check,none,jit,none,none,ci-gpu,none
+math passes (narrowing / peepholes / fma-remat / native-half),jit-end,none,none,none,ci-gpu,none
+structurize (TC-S),jit,jit,none,none,ci-gpu,none
+emit C dialects,none,jit,none,none,ci-gpu,vercors/sentryward on PTX
+device compiler (NVRTC / OpenCL / MSL / hipRTC),none,none,none,none,ci-gpu,none

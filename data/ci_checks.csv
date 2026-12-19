@@ -1,0 +1,14 @@
+workflow,test-nogpu,fast-tests,tornado-test,selftest,tornado-fuzz,divergence,tc.verify,checkstyle
+1-prepare-release.yml,False,False,True,False,False,False,False,False
+2-finalize-release.yml,False,False,True,False,False,False,False,False
+build-release-sdks.yml,False,False,False,False,False,False,False,False
+check-flags.yml,False,False,False,False,False,False,False,False
+deploy-maven-central.yml,False,False,False,False,False,False,False,False
+full-gpu-tests.yml,False,False,True,False,False,False,False,False
+gpu-ci-platform.yml,False,True,True,False,False,False,False,False
+gpu-ci.yml,False,False,False,False,False,False,False,True
+no-gpu-tests.yml,True,False,False,False,False,False,False,False
+pr-rerun-command.yml,False,False,False,False,False,False,False,False
+publish-archives-to-sdkman.yml,False,False,False,False,False,False,False,False
+release.yml,False,False,False,False,False,False,False,False
+weekly-jdk21-vendors.yml,False,True,True,False,False,False,False,False

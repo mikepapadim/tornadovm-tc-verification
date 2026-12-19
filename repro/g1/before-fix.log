@@ -1,0 +1,12 @@
+== 0:1 default
+default: 0 mismatches
+== 0:1 strict
+strict: 0 mismatches
+== 0:0 default
+default: 0 mismatches
+== 0:0 strict
+strict: 0 mismatches
+== 1:0 default
+default: 0 mismatches
+== 1:0 strict
+strict: 0 mismatches

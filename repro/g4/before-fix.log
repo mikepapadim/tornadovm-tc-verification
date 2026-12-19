@@ -1,0 +1,8 @@
+== 1:0 default
+default: mismatches sin=355 exp=44 pow=17 atan2=12 of 65536 each; first exp(20.383764992402504): jvm 7.121256954884408E8 device 7.121256954884409E8
+== 1:0 strict
+strict: mismatches sin=0 exp=0 pow=0 atan2=0 of 65536 each
+== 0:0 default
+default: mismatches sin=12927 exp=17142 pow=30992 atan2=21053 of 65536 each; first pow(17.102547201314724): jvm 48.89824732590363 device 48.898247325903625
+== 0:0 strict
+strict: mismatches sin=0 exp=0 pow=0 atan2=0 of 65536 each

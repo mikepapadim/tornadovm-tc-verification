@@ -1,0 +1,19 @@
+pass,in_standard,pass_equivalence,jvm_equivalence
+canonicalize,yes,yes,yes
+cfg-simplify,yes,yes,yes
+dce,yes,yes,yes
+full-unroll,yes,yes,yes
+gvn,yes,yes,yes
+licm,yes,yes,yes
+unroll-hints,yes,yes,yes
+inline,no,no,yes
+no-wrap-inference,no,no,no
+float-narrowing,no,no,no
+math-peepholes,no,no,no
+fma-remat,no,no,no
+native-half,no,no,no
+specialise,no,no,no
+reduce / atomics / parallel lowering,no,no,no
+abi lowering,no,no,no
+structurize,no,no,no
+emit,no,no,no

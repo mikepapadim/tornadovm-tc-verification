@@ -1,0 +1,172 @@
+case,device,mode,device_bits,jvm_bits,match
+long-compare-overflow,OpenCL RTX 4090,default,0,0,true
+int-add-overflow-test,OpenCL RTX 4090,default,1,1,true
+int-shift-33,OpenCL RTX 4090,default,2,2,true
+long-shift-65,OpenCL RTX 4090,default,2,2,true
+int-min-div-minus1,OpenCL RTX 4090,default,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL RTX 4090,default,0,0,true
+abs-min-negative,OpenCL RTX 4090,default,1,1,true
+nan-to-int,OpenCL RTX 4090,default,0,0,true
+nan-to-long,OpenCL RTX 4090,default,0,0,true
+big-float-to-int,OpenCL RTX 4090,default,2147483647,2147483647,true
+big-double-to-byte,OpenCL RTX 4090,default,-1,-1,true
+abs-nan-greater,OpenCL RTX 4090,default,1,0,false
+rotate-by-abs,OpenCL RTX 4090,default,-1610612736,-1610612736,true
+min-signed-zero,OpenCL RTX 4090,default,-2147483648,-2147483648,true
+max-nan,OpenCL RTX 4090,default,2143289344,2143289344,true
+nan-self-not-equal,OpenCL RTX 4090,default,1,1,true
+rint-half-even,OpenCL RTX 4090,default,4611686018427387904,4611686018427387904,true
+mul-add-rounding,OpenCL RTX 4090,default,864026624,0,false
+half-mul-add,OpenCL RTX 4090,default,0,0,true
+long-compare-overflow,OpenCL RTX 4090,strict,0,0,true
+int-add-overflow-test,OpenCL RTX 4090,strict,1,1,true
+int-shift-33,OpenCL RTX 4090,strict,2,2,true
+long-shift-65,OpenCL RTX 4090,strict,2,2,true
+int-min-div-minus1,OpenCL RTX 4090,strict,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL RTX 4090,strict,0,0,true
+abs-min-negative,OpenCL RTX 4090,strict,1,1,true
+nan-to-int,OpenCL RTX 4090,strict,0,0,true
+nan-to-long,OpenCL RTX 4090,strict,0,0,true
+big-float-to-int,OpenCL RTX 4090,strict,2147483647,2147483647,true
+big-double-to-byte,OpenCL RTX 4090,strict,-1,-1,true
+abs-nan-greater,OpenCL RTX 4090,strict,1,0,false
+rotate-by-abs,OpenCL RTX 4090,strict,-1610612736,-1610612736,true
+min-signed-zero,OpenCL RTX 4090,strict,-2147483648,-2147483648,true
+max-nan,OpenCL RTX 4090,strict,2143289344,2143289344,true
+nan-self-not-equal,OpenCL RTX 4090,strict,1,1,true
+rint-half-even,OpenCL RTX 4090,strict,4611686018427387904,4611686018427387904,true
+mul-add-rounding,OpenCL RTX 4090,strict,0,0,true
+half-mul-add,OpenCL RTX 4090,strict,0,0,true
+long-compare-overflow,OpenCL RTX 4090,ub,1,0,false
+int-add-overflow-test,OpenCL RTX 4090,ub,0,1,false
+int-shift-33,OpenCL RTX 4090,ub,2,2,true
+long-shift-65,OpenCL RTX 4090,ub,2,2,true
+int-min-div-minus1,OpenCL RTX 4090,ub,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL RTX 4090,ub,0,0,true
+abs-min-negative,OpenCL RTX 4090,ub,1,1,true
+nan-to-int,OpenCL RTX 4090,ub,0,0,true
+nan-to-long,OpenCL RTX 4090,ub,0,0,true
+big-float-to-int,OpenCL RTX 4090,ub,2147483647,2147483647,true
+big-double-to-byte,OpenCL RTX 4090,ub,-1,-1,true
+abs-nan-greater,OpenCL RTX 4090,ub,1,0,false
+rotate-by-abs,OpenCL RTX 4090,ub,-1610612736,-1610612736,true
+min-signed-zero,OpenCL RTX 4090,ub,-2147483648,-2147483648,true
+max-nan,OpenCL RTX 4090,ub,2143289344,2143289344,true
+nan-self-not-equal,OpenCL RTX 4090,ub,1,1,true
+rint-half-even,OpenCL RTX 4090,ub,4611686018427387904,4611686018427387904,true
+mul-add-rounding,OpenCL RTX 4090,ub,864026624,0,false
+half-mul-add,OpenCL RTX 4090,ub,0,0,true
+long-compare-overflow,OpenCL Intel UHD 770,default,0,0,true
+int-add-overflow-test,OpenCL Intel UHD 770,default,1,1,true
+int-shift-33,OpenCL Intel UHD 770,default,2,2,true
+long-shift-65,OpenCL Intel UHD 770,default,2,2,true
+int-min-div-minus1,OpenCL Intel UHD 770,default,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL Intel UHD 770,default,0,0,true
+abs-min-negative,OpenCL Intel UHD 770,default,1,1,true
+nan-to-int,OpenCL Intel UHD 770,default,0,0,true
+nan-to-long,OpenCL Intel UHD 770,default,ERROR:TornadoDeviceFP64NotSupported,0,false
+big-float-to-int,OpenCL Intel UHD 770,default,2147483647,2147483647,true
+big-double-to-byte,OpenCL Intel UHD 770,default,ERROR:TornadoDeviceFP64NotSupported,-1,false
+abs-nan-greater,OpenCL Intel UHD 770,default,0,0,true
+rotate-by-abs,OpenCL Intel UHD 770,default,40,-1610612736,false
+min-signed-zero,OpenCL Intel UHD 770,default,-2147483648,-2147483648,true
+max-nan,OpenCL Intel UHD 770,default,2143289344,2143289344,true
+nan-self-not-equal,OpenCL Intel UHD 770,default,1,1,true
+rint-half-even,OpenCL Intel UHD 770,default,ERROR:TornadoDeviceFP64NotSupported,4611686018427387904,false
+mul-add-rounding,OpenCL Intel UHD 770,default,864026624,0,false
+half-mul-add,OpenCL Intel UHD 770,default,0,0,true
+long-compare-overflow,OpenCL Intel UHD 770,strict,0,0,true
+int-add-overflow-test,OpenCL Intel UHD 770,strict,1,1,true
+int-shift-33,OpenCL Intel UHD 770,strict,2,2,true
+long-shift-65,OpenCL Intel UHD 770,strict,2,2,true
+int-min-div-minus1,OpenCL Intel UHD 770,strict,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL Intel UHD 770,strict,0,0,true
+abs-min-negative,OpenCL Intel UHD 770,strict,1,1,true
+nan-to-int,OpenCL Intel UHD 770,strict,0,0,true
+nan-to-long,OpenCL Intel UHD 770,strict,ERROR:TornadoDeviceFP64NotSupported,0,false
+big-float-to-int,OpenCL Intel UHD 770,strict,2147483647,2147483647,true
+big-double-to-byte,OpenCL Intel UHD 770,strict,ERROR:TornadoDeviceFP64NotSupported,-1,false
+abs-nan-greater,OpenCL Intel UHD 770,strict,0,0,true
+rotate-by-abs,OpenCL Intel UHD 770,strict,40,-1610612736,false
+min-signed-zero,OpenCL Intel UHD 770,strict,-2147483648,-2147483648,true
+max-nan,OpenCL Intel UHD 770,strict,2143289344,2143289344,true
+nan-self-not-equal,OpenCL Intel UHD 770,strict,1,1,true
+rint-half-even,OpenCL Intel UHD 770,strict,ERROR:TornadoDeviceFP64NotSupported,4611686018427387904,false
+mul-add-rounding,OpenCL Intel UHD 770,strict,0,0,true
+half-mul-add,OpenCL Intel UHD 770,strict,0,0,true
+long-compare-overflow,OpenCL Intel UHD 770,ub,1,0,false
+int-add-overflow-test,OpenCL Intel UHD 770,ub,0,1,false
+int-shift-33,OpenCL Intel UHD 770,ub,2,2,true
+long-shift-65,OpenCL Intel UHD 770,ub,2,2,true
+int-min-div-minus1,OpenCL Intel UHD 770,ub,-2147483648,-2147483648,true
+long-min-rem-minus1,OpenCL Intel UHD 770,ub,0,0,true
+abs-min-negative,OpenCL Intel UHD 770,ub,1,1,true
+nan-to-int,OpenCL Intel UHD 770,ub,0,0,true
+nan-to-long,OpenCL Intel UHD 770,ub,ERROR:TornadoDeviceFP64NotSupported,0,false
+big-float-to-int,OpenCL Intel UHD 770,ub,2147483647,2147483647,true
+big-double-to-byte,OpenCL Intel UHD 770,ub,ERROR:TornadoDeviceFP64NotSupported,-1,false
+abs-nan-greater,OpenCL Intel UHD 770,ub,0,0,true
+rotate-by-abs,OpenCL Intel UHD 770,ub,40,-1610612736,false
+min-signed-zero,OpenCL Intel UHD 770,ub,-2147483648,-2147483648,true
+max-nan,OpenCL Intel UHD 770,ub,2143289344,2143289344,true
+nan-self-not-equal,OpenCL Intel UHD 770,ub,1,1,true
+rint-half-even,OpenCL Intel UHD 770,ub,ERROR:TornadoDeviceFP64NotSupported,4611686018427387904,false
+mul-add-rounding,OpenCL Intel UHD 770,ub,864026624,0,false
+half-mul-add,OpenCL Intel UHD 770,ub,0,0,true
+long-compare-overflow,CUDA RTX 4090,default,0,0,true
+int-add-overflow-test,CUDA RTX 4090,default,1,1,true
+int-shift-33,CUDA RTX 4090,default,2,2,true
+long-shift-65,CUDA RTX 4090,default,2,2,true
+int-min-div-minus1,CUDA RTX 4090,default,-2147483648,-2147483648,true
+long-min-rem-minus1,CUDA RTX 4090,default,0,0,true
+abs-min-negative,CUDA RTX 4090,default,1,1,true
+nan-to-int,CUDA RTX 4090,default,0,0,true
+nan-to-long,CUDA RTX 4090,default,0,0,true
+big-float-to-int,CUDA RTX 4090,default,2147483647,2147483647,true
+big-double-to-byte,CUDA RTX 4090,default,-1,-1,true
+abs-nan-greater,CUDA RTX 4090,default,1,0,false
+rotate-by-abs,CUDA RTX 4090,default,-1610612736,-1610612736,true
+min-signed-zero,CUDA RTX 4090,default,-2147483648,-2147483648,true
+max-nan,CUDA RTX 4090,default,2143289344,2143289344,true
+nan-self-not-equal,CUDA RTX 4090,default,1,1,true
+rint-half-even,CUDA RTX 4090,default,4611686018427387904,4611686018427387904,true
+mul-add-rounding,CUDA RTX 4090,default,864026624,0,false
+half-mul-add,CUDA RTX 4090,default,16,0,false
+long-compare-overflow,CUDA RTX 4090,strict,0,0,true
+int-add-overflow-test,CUDA RTX 4090,strict,1,1,true
+int-shift-33,CUDA RTX 4090,strict,2,2,true
+long-shift-65,CUDA RTX 4090,strict,2,2,true
+int-min-div-minus1,CUDA RTX 4090,strict,-2147483648,-2147483648,true
+long-min-rem-minus1,CUDA RTX 4090,strict,0,0,true
+abs-min-negative,CUDA RTX 4090,strict,1,1,true
+nan-to-int,CUDA RTX 4090,strict,0,0,true
+nan-to-long,CUDA RTX 4090,strict,0,0,true
+big-float-to-int,CUDA RTX 4090,strict,2147483647,2147483647,true
+big-double-to-byte,CUDA RTX 4090,strict,-1,-1,true
+abs-nan-greater,CUDA RTX 4090,strict,1,0,false
+rotate-by-abs,CUDA RTX 4090,strict,-1610612736,-1610612736,true
+min-signed-zero,CUDA RTX 4090,strict,-2147483648,-2147483648,true
+max-nan,CUDA RTX 4090,strict,2143289344,2143289344,true
+nan-self-not-equal,CUDA RTX 4090,strict,1,1,true
+rint-half-even,CUDA RTX 4090,strict,4611686018427387904,4611686018427387904,true
+mul-add-rounding,CUDA RTX 4090,strict,0,0,true
+half-mul-add,CUDA RTX 4090,strict,0,0,true
+long-compare-overflow,CUDA RTX 4090,ub,1,0,false
+int-add-overflow-test,CUDA RTX 4090,ub,0,1,false
+int-shift-33,CUDA RTX 4090,ub,2,2,true
+long-shift-65,CUDA RTX 4090,ub,2,2,true
+int-min-div-minus1,CUDA RTX 4090,ub,-2147483648,-2147483648,true
+long-min-rem-minus1,CUDA RTX 4090,ub,0,0,true
+abs-min-negative,CUDA RTX 4090,ub,1,1,true
+nan-to-int,CUDA RTX 4090,ub,0,0,true
+nan-to-long,CUDA RTX 4090,ub,0,0,true
+big-float-to-int,CUDA RTX 4090,ub,2147483647,2147483647,true
+big-double-to-byte,CUDA RTX 4090,ub,-1,-1,true
+abs-nan-greater,CUDA RTX 4090,ub,1,0,false
+rotate-by-abs,CUDA RTX 4090,ub,-1610612736,-1610612736,true
+min-signed-zero,CUDA RTX 4090,ub,-2147483648,-2147483648,true
+max-nan,CUDA RTX 4090,ub,2143289344,2143289344,true
+nan-self-not-equal,CUDA RTX 4090,ub,1,1,true
+rint-half-even,CUDA RTX 4090,ub,4611686018427387904,4611686018427387904,true
+mul-add-rounding,CUDA RTX 4090,ub,864026624,0,false
+half-mul-add,CUDA RTX 4090,ub,16,0,false

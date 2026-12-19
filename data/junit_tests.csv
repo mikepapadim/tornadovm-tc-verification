@@ -1,0 +1,10 @@
+module,test_methods
+tc-check,14
+tc-codegen,10
+tc-debug,3
+tc-frontend,8
+tc-ir,18
+tc-lower,2
+tc-opt,3
+tc-runtime,84
+tc-tornado,20

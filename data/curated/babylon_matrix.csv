@@ -1,0 +1,13 @@
+check,TC,Babylon code reflection,HAT
+structural IR verification,present,present,partial
+operand / block-arg type checking,present,partial,partial
+reference interpreter (oracle),present,partial,absent
+per-pass / per-transform equivalence,partial,absent,absent
+JVM differential testing,present,partial,partial
+fuzzing vs JVM,partial,absent,absent
+barrier / divergence check,present,n/a,absent
+device bounds checks,absent,n/a,absent
+Java integer semantics in GPU code,present,n/a,absent
+FP strictness control,present,n/a,partial
+NaN / -0.0 semantics on device,present,n/a,absent
+error-code catalogue,present,partial,absent

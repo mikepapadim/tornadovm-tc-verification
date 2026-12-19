@@ -1,0 +1,20 @@
+id,class,found_by,caught_now_by,status
+TC-1,private array not zeroed per iteration,A100 validation (device),lit + TestTcCompilerBugs,fixed #1228
+TC-2,unroll induction wrap,A100 validation (device),PassEquivalence (TC-E9004) + lit,fixed #1228
+TC-3,float remainder,A100 validation (device),lit + TestTcCompilerBugs,fixed #1228
+TC-4,reserved names,A100 validation (device),NamingTest,fixed #1228
+TC-5,NVRTC/MMA capability,A100 validation (device),TcCompilerTest,fixed #1228
+TC-8,callee refusal code,A100 validation (device),ErrorCodesTest,fixed #1228
+TC-9,NaN bitcast folded,A100 validation (device),PassEquivalence (TC-E9004) + lit,fixed #1228
+TC-10,symbol hash suffix,A100 validation (device),NamingTest,fixed #1228
+TC-12,fragment via inlined helper,A100 validation (device),RegressionKernels,fixed #1228
+REDUCE-RACE,reduction prologue store on every thread,SentryWard (static race),SentryWard + unit tests,fixed fork PR
+I8-UNROLL,i8/i16 unroll wrap,Rattle review,lit Unroll/wrapping-induction-narrow,PR #1456
+NAN-TEXT,NaN payload lost in IR text,Rattle pass-equivalence work,lit Printer/nan-payload,PR #1457
+QUANT-BARRIER,early return before barrier,Divergence check (TC-E4020),TC-W4020 at compile time,PR #1458
+RSQRT-STRICT,rsqrt under strict FP,JLS audit (device repro),TcCompilerTest + device test,PR #1460
+METAL-CAS,weak CAS lost update,JLS audit (code reading),lit Metal/atomic-cas,PR #1461
+OCL-NAN,NaN compares under fast math (latent),JLS audit (code reading),lit OpenCL/java-semantics,PR #1462
+STRICTMATH-FMA,StrictMath contracted under default plan,JLS audit (device repro),TcCompilerTest + device test,PR #1463
+ABS-NAN-PTXAS,fabsf(NaN) > -1 folded by ptxas,fuzz + conformance probe,conformance probe only,open (#1337 closed)
+INTEL-ABS,Intel OpenCL abs/rotate miscompile,fuzz + conformance probe,conformance probe only,open (#1338 closed)

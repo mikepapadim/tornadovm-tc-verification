@@ -1,0 +1,4 @@
+== java-math 0:0
+default: mismatches sin=0 exp=0 pow=0 atan2=0 of 65536 each
+== java-math 1:0
+default: mismatches sin=0 exp=0 pow=0 atan2=0 of 65536 each
