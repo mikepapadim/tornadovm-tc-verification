@@ -1,0 +1,20 @@
+area,jls,CUDA,OpenCL NVIDIA,OpenCL Intel,HIP,Metal,evidence
+int/long + - * wrap,15.17.1 15.18.2,ok-m,ok-m,ok-m,ok-m,ok-c,probe int-add-overflow-test long-compare-overflow; Metal lit java-semantics + mslcheck
+"/ and %, MIN/-1",15.17.2-3,ok-m,ok-m,ok-m,ok-m,ok-c,probe int-min-div-minus1 long-min-rem-minus1; java_idiv helpers (HIP reuses CUDA's)
+division by zero,15.17.2,design,design,design,design,design,undefined in kernels (Java throws)
+shift masks and >>>,15.19,ok-m,ok-m,ok-m,ok-m,ok-c,probe int-shift-33 long-shift-65
+narrowing / widening,5.1.2-3,ok-m,ok-m,ok-m,ok-m,ok-c,probe big-float-to-int big-double-to-byte
+float->int saturate + NaN->0,5.1.3,ok-m,ok-m,ok-m,ok-m,ok-c,probe nan-to-int nan-to-long; Metal/HIP tc_f2i helpers
+Math.abs (MIN and as operand),API,ok-m,ok-m,fixed:#1338,ok-m,ok-c,probe abs-min-negative rotate-by-abs
+NaN compares,IEEE / 15.21.1,fixed:#1337,fixed:#1337+#1462,ok-m,ok-m,ok-c,probe nan-self-not-equal abs-nan-greater; Metal isnan
+Math.min/max NaN and -0.0,API,ok-m,ok-m,ok-m,ok-m,ok-c,probe min-signed-zero max-nan
+float/double rounding (no FMA),15.4,strict-m,strict-m,strict-m,strict-m,strict-c,probe mul-add-rounding: default contracts on every backend
+half arithmetic,Float16 API,strict-m,ok-m,ok-m,ok-m,unknown,probe half-mul-add
+rint / floor / ceil,API,ok-m,ok-m,refused:fp64,ok-m,ok-c,probe rint-half-even (double)
+1/sqrt under strict,15.4,fixed:#1460,fixed:#1460,fixed:#1460,fixed:#1460,fixed:#1460,TestTcCompilerBugs; CUDA/OpenCL measured before and after; generic pass
+StrictMath bit-exact,API,fixed:#1463,fixed:#1463,refused:fp64,fixed:#1463,refused:fp64,probe StrictMathDirect 65536 inputs: CUDA/OpenCL/HIP measured before and after
+Math.* with tornado.tc.java.math,API,ok-m,ok-m,refused:fp64,ok-c,refused,FdLibm inlined; java-math refused on Metal
+subnormals,IEEE,ok-c,strict-c,strict-c,ok-c,design,OpenCL fast math flushes; Apple GPUs flush float in hardware
+compareAndSet strong,j.u.c.atomic,ok-m,ok-m,ok-m,ok-m,fixed:#1461,TestAtomics; Metal weak CAS retried in #1461
+double precision,4.2.3,ok-m,ok-m,refused:fp64,ok-m,refused:fp64,TC-E4012 on devices without fp64
+"bounds, null, exceptions",15.10.4 / 14.18,design,design,design,design,design,undefined (bounds) or refused with host fallback

@@ -109,7 +109,8 @@ def conformance(theme):
     cases = list(dict.fromkeys(r["case"] for r in data))
     combos = [("CUDA RTX 4090", "default"), ("CUDA RTX 4090", "strict"), ("CUDA RTX 4090", "ub"),
               ("OpenCL RTX 4090", "default"), ("OpenCL RTX 4090", "strict"), ("OpenCL RTX 4090", "ub"),
-              ("OpenCL Intel UHD 770", "default"), ("OpenCL Intel UHD 770", "strict"), ("OpenCL Intel UHD 770", "ub")]
+              ("OpenCL Intel UHD 770", "default"), ("OpenCL Intel UHD 770", "strict"), ("OpenCL Intel UHD 770", "ub"),
+              ("HIP Radeon AI PRO R9700", "default"), ("HIP Radeon AI PRO R9700", "strict"), ("HIP Radeon AI PRO R9700", "ub")]
     look = {(r["case"], r["device"], r["mode"]): r for r in data}
     cells, text = [], []
     for c in cases:
@@ -123,7 +124,7 @@ def conformance(theme):
             else:
                 row.append("bad"); trow.append("x")
         cells.append(row); text.append(trow)
-    labels = [f"{d.replace('OpenCL ', 'OCL ').replace(' RTX 4090', ' 4090').replace('Intel UHD 770', 'UHD')}\n{m}" for d, m in combos]
+    labels = [f"{d.replace('OpenCL ', 'OCL ').replace(' RTX 4090', ' 4090').replace('Intel UHD 770', 'UHD').replace('HIP Radeon AI PRO R9700', 'HIP R9700')}\n{m}" for d, m in combos]
     matrix("03-jls-conformance", "JLS edge cases: device bits vs JVM bits (ub = signed C arithmetic, pre-TC)", cases, labels, cells,
            ["good", "bad", "none"], ["bit-identical", "differs", "refused (no fp64)"], theme, width=11, cell_text=text)
 
@@ -131,7 +132,7 @@ def conformance(theme):
 def conformance_bars(theme):
     t = THEMES[theme]
     data = rows("conformance.csv")
-    devs = ["CUDA RTX 4090", "OpenCL RTX 4090", "OpenCL Intel UHD 770"]
+    devs = ["CUDA RTX 4090", "OpenCL RTX 4090", "OpenCL Intel UHD 770", "HIP Radeon AI PRO R9700"]
     modes = [("ub", "weak", "ub (signed C)"), ("default", "medium", "TC default"), ("strict", "strict", "TC strict")]
     total = len({r["case"] for r in data})
     fig, ax = plt.subplots(figsize=(8, 3.6), facecolor=t["bg"])
@@ -143,7 +144,7 @@ def conformance_bars(theme):
             ax.text(b.get_x() + b.get_width() / 2, y + 0.2, str(y), ha="center", fontsize=8, color=t["fg"])
     ax.axhline(total, color=t["muted"], linestyle="--", linewidth=1)
     ax.text(len(devs) - 0.5, total + 0.25, f"{total} cases", ha="right", fontsize=8, color=t["muted"])
-    ax.set_xticks(range(len(devs)), devs)
+    ax.set_xticks(range(len(devs)), [d.replace("HIP Radeon AI PRO R9700", "HIP R9700") for d in devs])
     ax.set_ylim(0, total + 2)
     ax.set_ylabel("cases bit-identical to the JVM")
     ax.grid(axis="y", color=t["grid"], linewidth=0.5)
@@ -238,6 +239,33 @@ def babylon(theme):
            ["good", "weak", "none"], ["present", "partial", "absent"], theme, width=9, cell_text=text)
 
 
+def backends(theme):
+    path = DATA / "curated/jls_backends.csv"
+    if not path.exists():
+        return
+    data = rows("curated/jls_backends.csv")
+    cols = ["CUDA", "OpenCL NVIDIA", "OpenCL Intel", "HIP", "Metal"]
+    def lv(v):
+        if v == "ok-m":
+            return "good"
+        if v == "ok-c":
+            return "medium"
+        if v.startswith("strict"):
+            return "weak"
+        if v.startswith("fixed"):
+            return "bad"
+        return "none"
+    def tx(v):
+        return {"ok-m": "", "ok-c": "code", "strict-m": "strict only", "strict-c": "strict only (code)", "design": "by design",
+                "unknown": "?", "refused": "refused"}.get(v, v.replace("fixed:", "").replace("refused:fp64", "no fp64"))
+    cells = [[lv(r[c]) for c in cols] for r in data]
+    text = [[tx(r[c]) for c in cols] for r in data]
+    labels = ["CUDA\nRTX 4090", "OpenCL\nRTX 4090", "OpenCL\nIntel UHD 770", "HIP\nRadeon R9700", "Metal\n(not run)"]
+    matrix("09-jls-by-backend", "Java semantics by backend (develop; text = PR that fixes it)", [r["area"] for r in data], labels, cells,
+           ["good", "medium", "weak", "bad", "none"], ["Java-exact, measured", "Java-exact, from code + lit", "Java-exact only under a strict plan",
+                                                          "wrong on develop, fixed by PR", "by design / refused / unknown"], theme, width=11, cell_text=text)
+
+
 for theme in THEMES:
     plt.rcParams.update({"font.family": "DejaVu Sans", "svg.fonttype": "none"})
     coverage(theme)
@@ -248,4 +276,5 @@ for theme in THEMES:
     gaps(theme)
     pass_reach(theme)
     babylon(theme)
+    backends(theme)
 print(sorted(p.name for p in OUT.glob("*.svg")))

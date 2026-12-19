@@ -223,12 +223,37 @@ None of these is a proof of TC. They prove properties of individual compiled ker
 | CUDA RTX 4090 | 14 | 16 | 18 |
 | OpenCL RTX 4090 | 15 | 17 | 18 |
 | OpenCL UHD 770 | 12 | 14 | 15 (3 refused, no fp64) |
+| HIP Radeon AI PRO R9700 (gfx1201) | 16 | 18 | 19 |
 
 - The integer cases that `ub` gets wrong (`long-compare-overflow`, `int-add-overflow-test`) are exactly what TC's wrap-around printing exists for.
 - `mul-add-rounding` and `half-mul-add` differ only under the default plan, because FMA is on by design.
 - The two remaining misses are vendor bugs, and their workarounds are the closed PRs #1337 and #1338.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="figures/03-jls-conformance-dark.svg"><img alt="conformance" src="figures/03-jls-conformance.svg"></picture>
+![conformance](figures/03-jls-conformance.svg)
+
+**Conformance by area and backend.** Each cell is measured on that device unless it says *code*. The **Metal** column comes from the emitted MSL, the lit tests and `mslcheck` (clang against a mock `metal_stdlib`); no Mac was available. "Wrong on develop, fixed by PR" cells are bugs this audit or the reopened workarounds fix. The HIP column is from an R9700 (gfx1201, ROCm 10.3) using the HIP backend only:
+- develop: 2,439 tests in `--quickPass`, 2 failures (Mandelbrot and JuliaSets, the same as on CUDA);
+- with all fixes: 2,450 tests, the same 2 failures;
+- all 82 codegen lit tests also compile through hipRTC.
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="figures/09-jls-by-backend-dark.svg"><img alt="Java semantics by backend" src="figures/09-jls-by-backend.svg"></picture>
+
+| Area | CUDA | OpenCL NVIDIA | OpenCL Intel | HIP | Metal |
+|---|---|---|---|---|---|
+| int/long wrap, `/` `%` MIN/-1, shifts, narrowing, `f2i` | measured | measured | measured | measured | code |
+| `Math.abs` | measured | measured | **#1338** (`rotate-by-abs`) | measured | code |
+| NaN compares | **#1337** (`abs-nan-greater`) | **#1337 + #1462** | measured | measured | code (`isnan`) |
+| `Math.min/max` NaN and −0.0 | measured | measured | measured | measured | code |
+| FP rounding (no FMA) | strict only | strict only | strict only | strict only | strict only (code) |
+| half arithmetic | strict only | measured | measured | measured | not known |
+| `1/sqrt` under strict | **#1460** | **#1460** | **#1460** | **#1460** | **#1460** |
+| `StrictMath` bit-exact | **#1463** | **#1463** | no fp64 | **#1463** (sin 316/65,536 off before) | no fp64 |
+| `compareAndSet` strong | measured | measured | measured | measured | **#1461** |
+| subnormals | code (no FTZ) | strict only | strict only | code | flushed by the hardware |
+| double precision | yes | yes | refused (E4012) | yes | refused (E4012) |
+| division by zero, bounds, null, exceptions | by design | by design | by design | by design | by design |
+
+HIP needs no vendor workaround in this probe. The AMD compiler keeps `abs-nan-greater` and `rotate-by-abs` correct on develop, so HIP strict is 19/19 even before the fixes.
 
 **Conformance by area.** Detail with file:line is in [`docs/jls-map.md`](docs/jls-map.md).
 
