@@ -54,10 +54,20 @@ The earlier Rattle PRs #1455–#1458 fixed these bugs:
 
 | Case | Where | Cause | Workaround PR |
 |---|---|---|---|
-| `abs-nan-greater` | CUDA and NVIDIA OpenCL, every mode | ptxas folds `fabsf(NaN) > -1` to true | #1337 |
-| `rotate-by-abs` | Intel UHD, every mode | Intel's compiler mishandles `abs` | #1338 |
+| `abs-nan-greater` | CUDA and NVIDIA OpenCL | ptxas folds `fabsf(NaN) > -1` to true | #1337 |
+| `rotate-by-abs` | Intel UHD | Intel's compiler mishandles `abs` | #1338 |
 
-Both workaround PRs were **closed without merging on 2026-12-09**, and nothing records why. This is the decision to make next.
+#1337 and #1338 were closed without merging on 2026-12-09. They were **reopened and rebased on 2026-12-19**.
+
+With all fixes applied (#1337, #1338, #1460–#1464 merged together), the probe gives:
+
+| Device | default | strict |
+|---|---|---|
+| RTX 4090, CUDA | 17/19 | 19/19 |
+| RTX 4090, OpenCL | 18/19 | 19/19 |
+| Intel UHD 770 | 15/19 | 16/19 |
+
+The only misses left are contraction under the default plan, which is by design, and fp64 cases the UHD refuses. On OpenCL, `abs-nan-greater` under the default plan needs #1337 and #1462 together; neither fixes it alone.
 
 **Babylon comparison (§13):** Babylon verifies model structure at build time but not operand types; its interpreter and differential tests are test-only. HAT emits Java operators as raw C (`>>>` as `>>`, no shift masks, no NaN-aware min/max, no contraction control) and has no divergence or bounds checks.
 
@@ -297,7 +307,7 @@ None of these is a proof of TC. They prove properties of individual compiled ker
 <picture><source media="(prefers-color-scheme: dark)" srcset="figures/06-gap-matrix-dark.svg"><img alt="gaps" src="figures/06-gap-matrix.svg"></picture>
 
 **Do first (high impact, low effort):**
-1. **Decide on #1337/#1338.** Without them, `develop` gives Java-wrong answers for NaN-vs-`abs` on NVIDIA and for `abs`/rotate on Intel. The fuzz data (seeds 500832, 503665) shows real integer miscompiles on CUDA too.
+1. **Merge #1337/#1338 (reopened 2026-12-19).** Without them, `develop` gives Java-wrong answers for NaN-vs-`abs` on NVIDIA and for `abs`/rotate on Intel. The fuzz data (seeds 500832, 503665) shows real integer miscompiles on CUDA too.
 2. **Put tornado-selftest (java + strict-fp groups), a fixed-seed tornado-fuzz phase 3 slice, and the JavaExact probe into GPU CI.** They are cheap and catch exactly the vendor and FP class of bug.
 
 **Next:**
@@ -315,7 +325,7 @@ None of these is a proof of TC. They prove properties of individual compiled ker
 
 | # | Item | Closes | Cost |
 |---|---|---|---|
-| 1 | Merge or replace #1337/#1338 | vendor NaN/abs miscompiles | low |
+| 1 | Merge #1337/#1338 (reopened) | vendor NaN/abs miscompiles | low |
 | 2 | GPU CI: selftest java/strict-fp, JavaExact, fuzz slice, sanitizer nightly | FP and vendor regressions | low |
 | 3 | PassEquivalence over the math passes | unsound FP rewrites (G2 class) | low |
 | 4 | Post-ABI interpreter + lowering equivalence | lowering miscompiles | medium |

@@ -16,5 +16,5 @@ RSQRT-STRICT,rsqrt under strict FP,JLS audit (device repro),TcCompilerTest + dev
 METAL-CAS,weak CAS lost update,JLS audit (code reading),lit Metal/atomic-cas,PR #1461
 OCL-NAN,NaN compares under fast math (latent),JLS audit (code reading),lit OpenCL/java-semantics,PR #1462
 STRICTMATH-FMA,StrictMath contracted under default plan,JLS audit (device repro),TcCompilerTest + device test,PR #1463
-ABS-NAN-PTXAS,fabsf(NaN) > -1 folded by ptxas,fuzz + conformance probe,conformance probe only,open (#1337 closed)
-INTEL-ABS,Intel OpenCL abs/rotate miscompile,fuzz + conformance probe,conformance probe only,open (#1338 closed)
+ABS-NAN-PTXAS,fabsf(NaN) > -1 folded by ptxas,fuzz + conformance probe,conformance probe only,PR #1337 (reopened)
+INTEL-ABS,Intel OpenCL abs/rotate miscompile,fuzz + conformance probe,conformance probe only,PR #1338 (reopened)
