@@ -2,20 +2,7 @@
 
 An audit of how TornadoVM's compiler (TC) is checked, how far it keeps Java's semantics on GPUs, what is
 missing, and how that compares with OpenJDK Babylon. The bugs it found are fixed in public pull requests with
-tests (§0). Every figure is built from the CSV files in `data/` by `scripts/make_figures.py`.
-
-- **Snapshot:** 2026-12-19.
-- **Code analysed:** TornadoVM `develop` at `c75eee9e38` (2026-12-18), plus the stacked Rattle branches #1452/#1453/#1454/#1459, head `9ca44a12f9`.
-- **Hardware:**
-  - RTX 4090: CUDA backend as device `1:0`, OpenCL backend as `0:0`.
-  - Intel UHD 770: OpenCL backend as `0:1`.
-- **Comparison target:** OpenJDK Babylon main `b08e2aec176` (2026-12-18).
-
-How numbers are sourced:
-- Counts come from `scripts/collect.py`, which writes `data/*.csv` (reproducible: two runs give identical CSVs).
-- Measured runs are in `repro/`.
-- Everything else cites a PR or a file:line at the pinned commit.
-
+tests (§0). 
 ---
 
 ## 0. The answer in one page
